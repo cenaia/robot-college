@@ -451,6 +451,20 @@ h1{margin:18px 0 6px}
 .polGuide .down{color:#5046ae}
 .trial .polGuide .polRule{margin:0 0 9px;padding:7px 4px;background:#dff3ec;text-align:center;border-radius:0 0 6px 6px}
 @media(max-width:375px){.polGuide table,.polGuide .polRule{font-size:13px}}
+#feedback-stable{border-block:1px solid #d4e3e6;margin:0 0 14px;scroll-margin-top:12px}
+#feedback-stable h3{font-size:16px;color:#006863;margin:14px 0 4px}
+.stableCases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px}
+.stableCases>div,.stableRule{background:#eff5f7;padding:12px 14px;border-radius:7px}
+.stableCases>div+div,.stableRule,#feedback-stable .kept{background:#e5f6f0}
+.stableCases>div{display:flex;flex-direction:column}
+.stableCases strong{margin-top:auto;color:#203f50}
+#feedback-stable .stableCases p{margin:5px 0 9px}
+.stableLoad{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:15px;font-weight:600;color:#006863}
+.stableLoad input{flex:1;min-width:0;accent-color:#00766a;cursor:pointer}
+.stableLoad output{min-width:3em;text-align:right}
+#feedback-stable table{table-layout:fixed;font-variant-numeric:tabular-nums}
+#feedback-stable .kept{font-weight:650;color:#006863}
+@media(max-width:680px){.stableCases{grid-template-columns:1fr;font-size:14px}.stableLoad{font-size:14px;gap:8px}#feedback-stable .stableRule{padding:9px;font-size:13px}}
 </style><!-- KaTeX
 The MIT License (MIT)
 
@@ -592,8 +606,35 @@ SOFTWARE.
     <tr><th>电流并联</th><td>输出电流</td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↓ 减小</span></button></td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↑ 增大</span></button></td><td><a href="#feedback-6-4">6-4</a></td></tr>
    </tbody>
   </table>
-  
-  <p>这张表只用于负反馈。遇到电容，先看直流开路、中频交流近似短路后，反馈量能否到达输入端。<a href="#blank10">复习填空 10 →</a></p>
+  <details id="feedback-stable">
+   <summary>稳定输出电流到底是什么意思？<span>用欧姆定律看懂两种反馈</span></summary>
+   <p><b>输入信号不变时，即使负载电阻变了，电路也会尽量让流过负载的电流保持原值。</b>输入信号本身变化时，输出电流仍然可以跟着变。</p>
+   <p>假设负载原来是 8 Ω，两端电压是 8 V。根据欧姆定律，电流为 8 V ÷ 8 Ω = 1 A。现在把负载换成 <b>16 Ω</b>，看看两种反馈分别会怎么调节。</p>
+   <div class="stableCases">
+    <div><b>电压负反馈 · 保持 8 V</b>
+     <p>电压不变，电阻翻倍，电流就减半。</p>
+     <strong>I = U ÷ R = 8 V ÷ 16 Ω = 0.5 A</strong></div>
+    <div><b>电流负反馈 · 保持 1 A</b>
+     <p>电路检测到电流有下降的趋势，就提高输出电压。</p>
+     <strong>U = I × R = 1 A × 16 Ω = 16 V</strong></div>
+   </div>
+   <p>下面按理想情况计算，假设电路有足够的电压和电流调节余量。拖动滑块，看看每列中哪个量始终不变。</p>
+   <div class="stableLoad"><label for="stableR">负载电阻</label><input id="stableR" type="range" min="8" max="16" step="1" value="16"><output for="stableR" id="stableOhms">16 Ω</output></div>
+   <table aria-label="负载变化时的电压负反馈与电流负反馈">
+    <thead><tr><th scope="col">比较项</th><th scope="col">电压负反馈</th><th scope="col">电流负反馈</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">输出电压</th><td class="kept">8 V 不变</td><td id="stableV">16 V</td></tr>
+     <tr><th scope="row">输出电流</th><td id="stableI">0.5 A</td><td class="kept">1 A 不变</td></tr>
+     <tr><th scope="row">输出电阻</th><td>↓ 减小</td><td>↑ 增大</td></tr>
+     <tr><th scope="row">更接近</th><td>理想电压源</td><td>理想电流源</td></tr>
+    </tbody>
+   </table>
+   <h3>为什么稳电流，输出电阻反而要增大？</h3>
+   <p>先分清两个电阻。<b>负载电阻</b>是外面接的用电器，刚才换掉的就是它。<b>输出电阻</b>是从输出端看进放大器的等效内阻。</p>
+   <p>理想电流源的内阻是无穷大。输出电阻越大，负载两端电压的变化对输出电流的影响就越小。理想电压源的内阻是 0 Ω。输出电阻越小，负载电流的变化对输出电压的影响就越小。</p>
+   <p class="stableRule"><b>稳电压 → 电压负反馈 → 输出电阻减小</b><br><b>稳电流 → 电流负反馈 → 输出电阻增大</b></p>
+  </details>
+  <p>上面四种组态的电阻变化规律只适用于负反馈。遇到电容，先看直流开路、中频交流近似短路后，反馈量能否到达输入端。<a href="#blank10">复习填空 10 →</a></p>
  </details>
  <div class="quick"><a href="#feedback-text">01 按要求选</a><a href="#feedback-circuit">02 看图判断</a><a href="#feedback-paper">03 原卷大题</a></div>
  <div id="fbPractice"></div>
@@ -948,6 +989,17 @@ byId('lookup').addEventListener('click',event=>{
   else cell.setAttribute('aria-label','显示电阻变化')
  }
 });
+function updateLoad(){
+ const resistance=byId('stableR').valueAsNumber;
+ const current=8/resistance;
+ byId('stableOhms').textContent=resistance+' Ω';
+ byId('stableR').setAttribute('aria-valuetext',resistance+' 欧姆');
+ byId('stableV').textContent=resistance+' V';
+ const rounded=Number(current.toFixed(3));
+ byId('stableI').textContent=(rounded===current?'':'≈ ')+rounded+' A'
+}
+byId('stableR').addEventListener('input',updateLoad);
+updateLoad();
 byId('feedback-sop').addEventListener('click',e=>{
  const control=e.target.closest('[data-sop]');
  if(control)byId('feedback-sop').querySelectorAll('.sopExamples details').forEach(el=>el.open=control.dataset.sop==='show')
@@ -1055,7 +1107,8 @@ function route(){
  byId(special?'tabFill':'tabFeedback').removeAttribute('aria-current');
  document.title=special?'反馈组态专项 · 模电自测':'模电 · 填空自测';
  if(hash==='index')byId('rainIndex').open=true;
- if(hash==='feedback-lookup')byId('lookup').open=true;
+ if(hash==='feedback-lookup'||hash==='feedback-stable')byId('lookup').open=true;
+ if(hash==='feedback-stable')byId('feedback-stable').open=true;
  const anchor=byId(hash==='index'?'rainIndex':hash);
  if(anchor?.matches('.item[hidden]')){
   const input=byId('blanks').querySelector('.bar input');
