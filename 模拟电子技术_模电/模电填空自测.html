@@ -339,6 +339,9 @@ h1{margin:18px 0 6px}
 .method>div{background:#fff;padding:16px 17px}
 .method b,.panel b,.trial .answer b{color:#006863}
 .method p{margin:6px 0 0;color:#365362;font-size:15px}
+#lookup .gainMask{font:inherit;line-height:1.8;width:4.5em;padding:2px 0;border:0;border-radius:4px;background:#101010;white-space:nowrap}
+#lookup .gainMask[aria-pressed=true]{background:#d9f1eb;color:#00605c;font-weight:600}
+#feedback-lookup{scroll-margin-top:12px}
 #lookup table{width:100%;text-align:center;border-spacing:0;font-size:15px;margin-bottom:16px}
 #lookup th,#lookup td{padding:8px 3px;border-bottom:1px solid #d9e7e7}
 #lookup thead{background:#e9f4f1;color:#14675f}
@@ -370,6 +373,84 @@ h1{margin:18px 0 6px}
 @media(max-width:540px){header strong{font-size:16px}header a{font-size:14px}.bar label{margin-right:auto}.guide,.panel p{font-size:14px}.pageTabs{gap:20px;font-size:15px}.panel summary{font-size:15px}.quick{font-size:13px}.paperCase .fillhead a{font-size:13px}#feedback .fillhead a{font-size:13px}#rainGrid small{font-size:11px}}
 .barLink{font-size:14px;padding:4px 6px;text-decoration:none}
 @media(max-width:440px){.barLink{font-size:13px;padding:4px 1px}.bar input{margin:0 3px 0 0}.bar label{font-size:12px}.bar button{padding:4px 5px}}
+#feedback-sop{background:white;border:1px solid #d3e1e3;padding:21px 23px;border-radius:12px;margin:16px 0;color:#284a5a;line-height:1.8;scroll-margin-top:10px}
+#feedback-sop b,#feedback-sop h2{color:#00665e}
+#feedback-sop h3,#feedback-sop h4{font-size:17px;margin:0;color:#173746}
+#feedback-sop p{font-size:15px;margin:7px 0}
+#feedback-sop sub{line-height:0}
+#feedback-sop .sopLead{font-size:17px}
+.sopHead,.sopExamples h4{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.sopHead small,.sopExamples small,.sopHint{color:#517080}
+.sopSteps,.sopExamples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px}
+.sopSteps section{padding:13px 16px 8px;background:#eef6fc;border-top:3px solid #1e669e;border-radius:7px}
+.sopSteps section+section{background:#fff6ec;border-color:#b3521c}
+#feedback-sop .sopSteps section :is(h3,b){color:#135e95}
+#feedback-sop .sopSteps section+section :is(h3,b){color:#a7440c}
+.sopBtns button{font-size:14px;padding:4px 10px}
+.sopExamples>section{min-width:0;border:1px solid #d3e1e3;padding:12px 16px;border-radius:10px}
+.sopExamples svg{display:block;width:100%;max-width:420px;margin:auto}
+.sopExamples .wire{fill:white;stroke:#244657;stroke-width:2;stroke-linejoin:round}
+.sopExamples .wireOne{stroke:#156aa9;stroke-width:3.5}
+.sopExamples .wireTwo{stroke:#be5216;stroke-width:3.5}
+.sopExamples .pointOne{fill:#156aa9}
+.sopExamples .pointTwo{fill:#be5216}
+.sopExamples .wireLabel{font:19px Arial,sans-serif;fill:#153747}
+.sopExamples .pinTag{fill:white;font:bold 17px Arial,sans-serif;text-anchor:middle}
+#feedback-sop details{margin:0;font-size:15px}
+#feedback-sop summary{width:100%;padding:9px 0}
+#feedback-sop details[open]{padding-bottom:10px}
+#feedback-sop details[open] summary{margin:0;padding-bottom:0}
+.sopExamples details:first-of-type summary{color:#135e95}
+.sopExamples details:nth-of-type(2) summary{color:#a7440c}
+#feedback-sop .sopCheck{background:#f1f6f7;padding:12px 15px;font-size:15px;border-radius:7px}
+#feedback-sop .sopExtra{margin:13px 0}
+#feedback-sop a{white-space:normal}
+@media(max-width:780px){.sopSteps,.sopExamples{grid-template-columns:minmax(0,1fr);gap:10px}#feedback-sop{padding:14px}#feedback-sop h2{font-size:19px}#feedback-sop .sopLead{font-size:16px}.sopExamples>section{padding:10px}.sopSteps section{padding:10px 11px 6px}#feedback-sop p,#feedback-sop .sopCheck{font-size:14px}.sopBtns button{padding:4px 8px}}
+
+.sopBtns{display:flex;gap:7px}
+.traced{margin:12px auto 18px}
+.traceFrame{display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}
+.traceFrame .diagram{margin:0;max-width:100%}
+.traceLegend{margin:10px auto 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 15px;font-size:14px}
+.traceLegend strong:first-child,.traceSteps>section:first-child h4{color:#156aa9}
+.traceLegend strong:nth-child(2),.traceSteps>section:nth-child(2) h4{color:#b34a11}
+.unmarked .traceLegend strong{visibility:hidden}
+.traceToggle{font-size:13px;padding:3px 9px}
+.traceSteps{color:#294653;line-height:1.85;font-size:15px;overflow-wrap:anywhere}
+.traceSteps>section{margin:12px 0;padding:0 0 0 13px;border-left:3px solid #a6c9c5}
+.traceSteps>section:first-child{border-color:#77b2dc}
+.traceSteps>section:nth-child(2){border-color:#e5a06f}
+.traceSteps h4{margin:0 0 3px;font-size:15px;color:#006863}
+.traceSteps p,.trial .traceSteps p{margin:0}
+.traceSteps b{color:#006863}
+.traceSteps>section:last-child{margin-bottom:4px;background:#edf7f4;padding:8px 10px 8px 13px;border-color:#28867a}
+@media(min-width:861px){
+ .trial[data-paper="7"] .traceFrame{aspect-ratio:1.09}
+ .trial[data-paper="8-1"] .traceFrame{aspect-ratio:1.06}
+ .trial[data-paper="8-2"] .traceFrame{aspect-ratio:1.5}
+}
+@media(max-width:430px){.traceLegend{font-size:13px;column-gap:9px}.traceToggle{padding:3px 6px}.traceSteps>section{padding-left:9px}}
+.polarity{margin:9px 0 10px}
+.polKey{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 13px;font-size:14px;color:#4e6471}
+.polKey strong:first-of-type{color:#b82730}
+.polKey strong:last-of-type{color:#5046ae}
+.polarity .diagram{max-width:100%;margin:5px auto 10px;border:1px solid #d5e3e5;border-radius:7px;padding:4px}
+.polControls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:11px}
+.polControls button{padding:5px 0;font-size:14px;line-height:1.55}
+.polControls button[aria-pressed=true]{background:#006c65;border-color:#006c65;color:white}
+.trial .polNotes p{margin:7px 0}
+@media(max-width:385px){.polControls button{font-size:13px}.polKey{gap:3px 8px;font-size:13px}}
+.polarity .diagram{background:white}
+.polarity .polCaption{font-size:13px;text-align:center;color:#4c6472;margin:-4px auto 9px}
+.polGuide{margin:10px 0 14px}
+.trial .polGuide p{margin:5px 0 10px}
+.polGuide table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px;line-height:1.55;background:#fff}
+.polGuide th,.polGuide td{padding:7px 2px;border:1px solid #d3e2e3;text-align:center;font-weight:600}
+.polGuide th{background:#e6f1f2;color:#244652}
+.polGuide .up{color:#b82730}
+.polGuide .down{color:#5046ae}
+.trial .polGuide .polRule{margin:0 0 9px;padding:7px 4px;background:#dff3ec;text-align:center;border-radius:0 0 6px 6px}
+@media(max-width:375px){.polGuide table,.polGuide .polRule{font-size:13px}}
 </style><!-- KaTeX
 The MIT License (MIT)
 
@@ -413,31 +494,105 @@ SOFTWARE.
   <div id="rainGrid"></div>
   <p class="notation">每格上面是雨课堂题号，下面是练习位置。6-1、6-2、30-1 分别是雨课堂 26、39、11。自编的 6-3 和 6-4 另计。</p>
  </details>
- <div class="quick"><span>跳到填空</span><a href="#blank1">01</a><a href="#blank6">06</a><a href="#blank9">09</a><a href="#blank16">16</a><a href="#blank20">20</a><a href="#blank25">25</a><a href="#blank30-1">30-1</a><a href="#blank32">32</a></div>
+ <div class="quick"><a href="#feedback-sop">反馈判断 SOP</a><span>跳到填空</span><a href="#blank1">01</a><a href="#blank6">06</a><a href="#blank9">09</a><a href="#blank16">16</a><a href="#blank20">20</a><a href="#blank25">25</a><a href="#blank30-1">30-1</a><a href="#blank32">32</a></div>
  <div id="blanks"></div>
  <nav><a href="#index">查看雨课堂题号 ↑</a><a href="#feedback">反馈组态专项 →</a></nav>
 </div>
 <div id="feedback" hidden>
  <h1>反馈组态专项</h1>
  <p class="guide">先分清电压与电流、串联与并联，再看电路图。这里汇集原卷 2 道填空、3 道应用题和雨课堂 8 道单选，另有 2 道自编题补齐四种负反馈。</p>
- <div class="method">
-  <div><b>① 看输出，判断取样</b><p>从输出节点对地取信号，通常取电压。若取的是输出电流流过检测电阻形成的压降，就取电流。</p></div>
-  <div><b>② 看输入，判断混合</b><p>信号与反馈回到同一个节点，电流相加，是并联。分接两端，比如基极和射极，电压作差，是串联。</p></div>
-  <div><b>③ 绕一圈，判断正负</b><p>假设输入略增，沿放大通路和反馈线走一圈。返回后削弱净输入是负反馈，加强是正反馈。</p></div>
+ <div class="quick"><a href="#feedback-sop">看图 SOP</a><a href="#feedback-text">01 按要求选</a><a href="#feedback-circuit">02 看图判断</a><a href="#feedback-paper">03 原卷大题</a></div>
+ <section id="feedback-sop" aria-labelledby="sopName">
+ <div class="sopHead"><h2 id="sopName">看图判反馈 · 两步 SOP</h2><small>反馈 2　00:14–03:02</small></div>
+ <p class="sopLead"><b>先看从哪儿取，再看送回哪儿。</b> 前两个字填“电压 / 电流”，后两个字填“串联 / 并联”。</p>
+ <p class="sopPrep">先找从输出绕回输入的那条线。图里标作 <b>R<sub>F</sub></b> 的是反馈电阻。沿它两头的导线各走一次，先找蓝色 ①，再找橙色 ②。导线拐弯仍是同一点，隔着电阻就换了节点。</p>
+ <div class="sopSteps">
+  <section><h3>① 出发点 · 看输出端</h3>
+   <p>找到输出电压 <i>u<sub>o</sub></i> 标的 ＋ 和 −。反馈从哪里取信号？</p>
+   <p><b>电压</b>　若 ① 接输出正端，输出负端直接接地，反馈电阻就能取到输出电压。</p>
+   <p><b>电流</b>　若 ① 取的是检测电阻上的压降，用它反映负载电流的大小，就判电流反馈。</p>
+  </section>
+  <section><h3>② 返回点 · 看输入端</h3>
+   <p>从输入信号 <i>u<sub>i</sub></i> 往放大器走。信号和反馈最后在哪里碰面？</p>
+   <p><b>并联</b>　两路电流汇入同一个点。例如信号经 R₁ 到运放的 − 端，反馈也回到这个 − 端。</p>
+   <p><b>串联</b>　两路分接不同端子，比的是电压差。例如信号进 ＋ 端，反馈回 − 端。三极管的基极和发射极也能这样作比较。</p>
+  </section>
  </div>
+ <div class="sopHead"><h3>跟着板书找两个点</h3><div class="sopBtns" role="group" aria-label="仅控制视频两道例题"><button type="button" data-sop="hide">收起解析</button><button type="button" data-sop="show">展开解析</button></div></div>
+ <p class="sopHint">按视频 03:02–06:07 的两张图重画。先自己说出四个字，再点图下的 ①、② 核对。三角形是运放，三条逐渐变短的横线表示接地。</p>
+ <div class="sopExamples">
+  <section>
+   <h4>图 A　<small>视频上图</small></h4>
+   <svg viewBox="0 0 360 208" role="img" aria-label="图 A。输入进运放正端，输出正端接反馈电阻右端，左端接运放负端和 R1，输出负端直接接地。">
+    <g class="wire">
+     <path d="M119 19V103L210 61Z" fill="#f7fafb"/>
+     <path d="M37 41H119M210 61H311M37 106v20m-11 0h22m-18 5h14m-10 5h6M311 122v46m-11 0h22m-18 5h14m-10 5h6"/>
+     <path d="M87 125v13h-6v29h12v-29h-6m0 29v18m-11 0h22m-18 5h14m-10 5h6"/>
+     <path class="wireOne" d="M311 61H261V125H193"/>
+     <path class="wireTwo" d="M119 81H87V125H153"/>
+     <rect x="153" y="118" width="40" height="14"/>
+     <circle cx="37" cy="41" r="3.5"/><circle cx="37" cy="106" r="3.5"/><circle cx="311" cy="61" r="3.5"/><circle cx="311" cy="122" r="3.5"/>
+    </g>
+    <g class="wireLabel"><text x="126" y="48">+</text><text x="126" y="86">−</text><text x="15" y="80">uᵢ</text><text x="318" y="67">+</text><text x="318" y="126">−</text><text x="318" y="97">uₒ</text><text x="154" y="154">R<tspan baseline-shift="sub" font-size="12">F</tspan></text><text x="51" y="159">R₁</text></g>
+    <circle class="pointOne" cx="261" cy="61" r="5"/><circle class="pointTwo" cx="87" cy="125" r="5"/>
+    <g class="pinTag"><circle class="pointOne" cx="261" cy="36" r="13"/><text x="261" y="42">1</text><circle class="pointTwo" cx="62" cy="125" r="13"/><text x="62" y="131">2</text></g>
+   </svg>
+   <details><summary>① 取的是电压还是电流？</summary><p>沿蓝线向右看，① 与输出正端之间没有电阻。输出负端直接接地。R<sub>F</sub> 和 R₁ 把输出电压分出一部分送回去，所以取<b>电压</b>。</p></details>
+   <details><summary>② 输入是串联还是并联？</summary><p>输入沿上面的线进 ＋ 端，橙线从 ② 回到 − 端。两路在不同端子上作电压差，判<b>串联</b>。</p></details>
+   <details><summary>核对完整组态</summary><p><b>电压串联</b>。如果输出升高，− 端也升高，两个输入端的电压差变小，所以这里是负反馈。</p><a href="#feedback-r46">换一张图练习 · 雨课堂 46 →</a></details>
+  </section>
+  <section>
+   <h4>图 B　<small>视频下图</small></h4>
+   <svg viewBox="0 0 360 208" role="img" aria-label="图 B。输入经 R1 到运放负端，反馈电阻左端也接负端，右端接负载和检测电阻 R3 的交点，输出电压跨在负载上。">
+    <g class="wire">
+     <path d="M119 19V103L210 61Z" fill="#f7fafb"/>
+     <path d="M119 41H88m-36 0H26v12m-10 0h20m-16 5h12m-8 5h4M26 81H46m34 0H119M26 132v20m-11 0h22m-18 5h14m-10 5h6M210 61H311M261 61V78M261 106V125H311M261 125V138M261 167V185m-11 0h22m-18 5h14m-10 5h6"/>
+     <rect x="52" y="35" width="36" height="12"/><rect x="46" y="75" width="34" height="12"/>
+     <rect x="255" y="78" width="12" height="28"/><rect x="255" y="138" width="12" height="29"/>
+     <path class="wireOne" d="M193 125H261V138"/>
+     <path class="wireTwo" d="M80 81H119M99 81V125H153"/>
+     <rect x="153" y="118" width="40" height="14"/>
+     <circle cx="26" cy="81" r="3.5"/><circle cx="26" cy="132" r="3.5"/><circle cx="311" cy="61" r="3.5"/><circle cx="311" cy="125" r="3.5"/>
+    </g>
+    <circle fill="#244657" cx="261" cy="61" r="3.5"/>
+    <g class="wireLabel"><text x="126" y="48">+</text><text x="126" y="86">−</text><text x="12" y="112">uᵢ</text><text x="318" y="67">+</text><text x="318" y="130">−</text><text x="318" y="98">uₒ</text><text x="154" y="154">R<tspan baseline-shift="sub" font-size="12">F</tspan></text><text x="49" y="108">R₁</text><text x="274" y="98">R<tspan baseline-shift="sub" font-size="12">L</tspan></text><text x="274" y="158">R₃</text></g>
+    <circle class="pointOne" cx="261" cy="125" r="5"/><circle class="pointTwo" cx="99" cy="81" r="5"/>
+    <g class="pinTag"><circle class="pointOne" cx="235" cy="101" r="13"/><text x="235" y="107">1</text><circle class="pointTwo" cx="99" cy="57" r="13"/><text x="99" y="63">2</text></g>
+   </svg>
+   <details><summary>① 取的是电压还是电流？</summary><p>找负载 R<sub>L</sub> 的下端。① 往下要经过 R₃ 才到地。负载电流改变，R₃ 上的压降也跟着变，反馈借这个压降检测<b>电流</b>。注意输出电压跨在 R<sub>L</sub> 上。</p></details>
+   <details><summary>② 输入是串联还是并联？</summary><p>输入经 R₁ 到 ②，反馈经 R<sub>F</sub> 也到 ②。两路电流在同一节点汇合，所以是<b>并联</b>。沿输入线走过 R₁ 再判断。</p></details>
+   <details><summary>核对完整组态</summary><p><b>电流并联</b>。输出端电位上升，① 的电位也上升，经反馈电阻抬高运放的 − 端，抵消原变化，所以这里也是负反馈。</p><a href="#feedback-r47">换三极管电路练习 · 雨课堂 47 →</a></details>
+  </section>
+ </div>
+ <div class="sopCheck"><b>容易看错的地方</b>　输出负端没直接接地，只能提醒你继续追线。要判电流反馈，还得找到检测电流的支路。拿不准时，在纸上的交流等效图里把输出两端短接。输出电压变成零后，若来自输出的反馈量也消失，判电压。若仍随输出电流变化，判电流。</div>
+ <p class="sopExtra"><b>题库补充 · 正负另判</b>　视频在 06:29 说明正负反馈另讲。题目若还问极性，假设输入略增，沿电路绕一圈。返回后削弱净输入是负反馈，加强则是正反馈。运放的净输入就是 ＋ 端电位减去 − 端电位。<a href="#feedback-case7">试做原卷 7 →</a></p>
+ <details class="sopCompare"><summary>做完再看 · 三极管题怎么找这两个点？</summary>
+ <p><a href="#feedback-r32">雨课堂 32</a>　从集电极取输出电压，反馈回到输入所在的基极，得到<b>电压并联</b>。中频时，先将输出耦合电容看成导线。</p>
+ <p><a href="#feedback-r47">雨课堂 47</a>　从第二级射极电阻取反映电流的压降，送到第一级基极，和输入汇合，得到<b>电流并联</b>。</p>
+ <p><a href="#feedback-r49">雨课堂 49</a>　横线与竖线交叉处没有实心点，沿横线向右再向上，到第二级集电极取电压。回到第一级射极，和基极输入分开，得到<b>电压串联</b>。</p>
+ </details>
+</section>
+
  <details class="panel" id="lookup">
-  <summary>四种负反馈怎么选<span>查表与例题</span></summary>
+  <summary id="feedback-lookup">四种负反馈怎么选<span>查表与例题</span></summary>
   <p>先圈出题目要稳定的输出量，再圈输入电阻的变化。前者决定名称的前两个字，后者决定后两个字。</p>
+  <div class="gainControls">
+   <span>点黑块查看电阻变化，再点一次遮住。</span>
+   <div role="group" aria-label="仅控制本表的输入、输出电阻">
+    <button type="button" data-lookup="hide">全部遮住</button>
+    <button type="button" data-lookup="show">全部显示</button>
+   </div>
+  </div>
   <table>
    <thead><tr><th>负反馈</th><th>稳定量</th><th>输入电阻</th><th>输出电阻</th><th>练习</th></tr></thead>
    <tbody>
-    <tr><th>电压串联</th><td>输出电压</td><td>↑ 增大</td><td>↓ 减小</td><td><a href="#feedback-r26">6-1</a></td></tr>
-    <tr><th>电流串联</th><td>输出电流</td><td>↑ 增大</td><td>↑ 增大</td><td><a href="#feedback-r39">6-2</a></td></tr>
-    <tr><th>电压并联</th><td>输出电压</td><td>↓ 减小</td><td>↓ 减小</td><td><a href="#feedback-6-3">6-3</a></td></tr>
-    <tr><th>电流并联</th><td>输出电流</td><td>↓ 减小</td><td>↑ 增大</td><td><a href="#feedback-6-4">6-4</a></td></tr>
+    <tr><th>电压串联</th><td>输出电压</td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↑ 增大</span></button></td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↓ 减小</span></button></td><td><a href="#feedback-r26">6-1</a></td></tr>
+    <tr><th>电流串联</th><td>输出电流</td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↑ 增大</span></button></td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↑ 增大</span></button></td><td><a href="#feedback-r39">6-2</a></td></tr>
+    <tr><th>电压并联</th><td>输出电压</td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↓ 减小</span></button></td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↓ 减小</span></button></td><td><a href="#feedback-6-3">6-3</a></td></tr>
+    <tr><th>电流并联</th><td>输出电流</td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↓ 减小</span></button></td><td><button type="button" class="gainMask" aria-pressed="false" aria-label="显示电阻变化"><span>↑ 增大</span></button></td><td><a href="#feedback-6-4">6-4</a></td></tr>
    </tbody>
   </table>
-  <p><b>看图犹豫时</b>，在交流等效图上想象把输出端短接。若反馈中由输出引起的分量随输出电压一起消失，是电压取样。若它还能随输出电流变化，是电流取样。</p>
+  
   <p>这张表只用于负反馈。遇到电容，先看直流开路、中频交流近似短路后，反馈量能否到达输入端。<a href="#blank10">复习填空 10 →</a></p>
  </details>
  <div class="quick"><a href="#feedback-text">01 按要求选</a><a href="#feedback-circuit">02 看图判断</a><a href="#feedback-paper">03 原卷大题</a></div>
@@ -569,7 +724,242 @@ function blanks(root,items,all){
  root.innerHTML=practiceBar(all,all?'#index':'')+items.map(b=>fillRow(b,view)+course.choices.filter(q=>q.after===b.n).map(q=>singleChoice(q,view)).join('')).join('');
  bindPractice(root)
 }
+// Vector redraws for application 8-2. The overlays show small changes, not DC bias.
+function polarityImage(side,stage){
+ const ink='#263f4e',blue='#156aa9',orange='#be5216',green='#007368';
+ const path=(d,color=ink,w=2.5)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const label=(x,y,s,size=19,c=ink)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="middle" font-weight="600">'+s+'</text>';
+ const sub=(name,index)=>name+'<tspan font-size="14" dy="5">'+index+'</tspan>';
+ const dot=(x,y,r=4,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const terminal=(x,y)=>dot(x,y,6)+dot(x,y,3.6,'white');
+ const ground=(x,y)=>path('M'+(x-16)+' '+y+'h32m-26 6h20m-14 6h8');
+ const pin=(x,y,n)=>dot(x,y,13,n===1?blue:orange)+label(x,y+6,n,17,'white');
+ const sign=(x,y,plus)=>{
+  const color=plus?'#c03335':'#5046ae';
+  return '<rect x="'+(x-15)+'" y="'+(y-15)+'" width="30" height="30" rx="7" fill="'+(plus?'#fff0ed':'#eeedff')+'" stroke="'+color+'" stroke-width="1.7"/>'+
+    path('M'+(x-8)+' '+y+'h16'+(plus?'m-8 -8v16':''),color,3.7)
+ };
+ const arrow=(x,y,angle,c)=>'<path d="M-8 -6L6 0L-8 6Z" transform="translate('+x+' '+y+') rotate('+angle+')" fill="'+c+'"/>';
+ const npn=(x,y)=>'<g transform="translate('+x+' '+y+')">'+path('M0 -24V24',ink,4)+path('M0 -11L46 -35M0 11L46 35')+'<path d="M46 35L28 33L34 22Z" fill="'+ink+'"/>'+
+   label(-15,-10,'B',20,green)+label(24,-39,'C',20,green)+label(24,49,'E',20,green)+'</g>';
+ const part=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="white" stroke="'+ink+'" stroke-width="2.7"/>';
+ let base,input,forward,back;
+ if(side==='a'){
+  base=path('M190 45V205L323 125Z M24 85H190 M323 125H420 M43 193V165H190 M357 125V255H148V165')+
+   part(68,76,48,18)+part(68,156,48,18)+part(226,246,48,18)+ground(43,193)+
+   terminal(24,85)+terminal(420,125)+label(26,69,'uᵢ',22)+label(419,151,'uₒ',22)+
+   label(92,117,'R₁')+label(92,149,'R₂')+label(250,288,sub('R','F'))+
+   label(209,92,'−',23)+label(209,172,'+',23)+label(253,133,'A',25)+
+   label(222,44,'反相端',17,green)+label(222,216,'同相端',17,green)+
+   path('M357 125V255H275',blue,3)+path('M225 255H148V165H190',orange,3)+
+   dot(357,125,5,blue)+dot(148,165,5,orange)+pin(357,94,1)+pin(148,133,2);
+  input=sign(149,50,true)+path('M30 85H66 M118 85H188',green,3)+arrow(170,85,0,green);
+  forward=sign(402,94,false)+path('M323 125H352',green,3)+arrow(338,125,0,green);
+  back=sign(113,211,false)+arrow(357,203,90,blue)+arrow(184,255,180,orange)+arrow(148,199,-90,orange)+
+   label(305,240,'反馈',17,orange);
+ }else{
+  base=path('M163 182V119 M163 104V32H392 M325 32V182 M117 217H61 M49 217H19 M49 202V232 M61 202V232 M163 182H235V217H279 M163 252V322 M325 252V322 M19 322H413V121 M325 121H365 M365 106V136 M377 106V136 M377 121H453')+
+   npn(117,217)+npn(279,217)+part(154,53,18,42)+part(316,53,18,42)+
+   part(154,266,18,36)+part(316,266,18,36)+part(404,201,18,48)+
+   label(124,81,sub('R','C1'))+label(287,81,sub('R','C2'))+label(125,291,sub('R','E1'))+label(287,291,sub('R','E2'))+
+   label(447,231,sub('R','L'))+label(439,38,sub('+U','CC'),18)+label(151,224,'T₁')+label(314,224,'T₂')+
+   terminal(19,217)+terminal(19,322)+terminal(453,121)+terminal(392,32)+
+   dot(325,32)+dot(163,182)+dot(163,322)+dot(325,322)+dot(413,121)+ground(325,322)+
+   label(23,278,'uᵢ',23)+label(452,151,'uₒ',23)+
+   path('M325 121H259',blue,3)+path('M212 121H173a10 10 0 0 0 -20 0H84V217H117',orange,3)+
+   part(212,112,47,18)+label(235,101,sub('R','F'))+
+   dot(325,121,5,blue)+dot(84,217,5,orange)+pin(354,83,1)+pin(84,250,2);
+  input=sign(43,181,true)+path('M25 217H47 M63 217H78',green,3)+arrow(101,217,0,green);
+  forward=sign(205,155,false)+sign(412,83,true)+
+   path('M163 182H235V217H277 M325 182V127',green,3)+arrow(205,182,0,green)+arrow(261,217,0,green)+arrow(325,151,-90,green);
+  back=sign(48,121,true)+arrow(292,121,180,blue)+arrow(114,121,180,orange)+arrow(84,176,90,orange)+label(117,103,'反馈',17,orange);
+ }
+ const box=side==='a'?'440 306':'480 352';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="960" height="'+(side==='a'?668:704)+'" viewBox="0 0 '+box+'" font-family="Arial, PingFang SC, sans-serif">'+base+input+(stage>=2?forward:'')+(stage>=3?back:'')+'</svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+}
+const polarityText={
+ a:[
+  '假设输入升高，标 ＋。沿 R₁ 向右走，信号进入上方的反相端（−）。',
+  '查第一行的反相端一列。＋ 翻成 −，所以输出 ① 降低，标 −。',
+  '① 的 − 经 R<sub>F</sub>、R₂ 分压，回到下方的同相端 ②，仍是 −。查第二行的同相端一列，− 保持为 −，使输出进一步降低。'
+ ],
+ b:[
+  '设输入瞬间升高，标 ＋。中频时把输入电容看作导线，T₁ 的基极也升高。',
+  'T₁ 查第一行，B 为 ＋，C 为 −，E 为 ＋。T₂ 的 B 接着 T₁ 的 C，所以从 − 开始查第二行，C 为 ＋，E 为 −。因此输出 ① 为 ＋。',
+  '① 的 ＋ 经 R<sub>F</sub> 回到 ②。反馈和输入都使 T₁ 基极电位升高，原变化被加强。图中橙线跨过 R<sub>C1</sub> 下方的竖线，桥形处不相连。'
+ ]
+};
+const opAmpPolarityGuide=`
+ <div class="polGuide">
+  <b>运放瞬时极性对照表</b>
+  <p>先假设另一端电位不变。看信号进哪个端，再按升高或降低查输出的变化方向。</p>
+  <table aria-label="运算放大器瞬时极性">
+   <thead><tr><th scope="col">输入变化</th><th scope="col">进反相端（−）</th><th scope="col">进同相端（＋）</th></tr></thead>
+   <tbody>
+    <tr><th scope="row" class="up">＋ 升高</th><td class="down">输出 − 降低</td><td class="up">输出 ＋ 升高</td></tr>
+    <tr><th scope="row" class="down">− 降低</th><td class="up">输出 ＋ 升高</td><td class="down">输出 − 降低</td></tr>
+   </tbody>
+  </table>
+  <p class="polRule"><b>口诀　进 − 端，符号翻转。进 ＋ 端，符号不变。</b></p>
+  <p>图中黑色的 −、＋ 标明端子。彩色的 ＋、− 表示电位变化。反相端也能升高，同相端也能降低。</p>
+ </div>`;
+const transistorPolarityGuide=`
+ <div class="polGuide">
+  <b>三极管瞬时极性对照表</b>
+  <p>本图两级都是共射放大电路。正常放大时，先看每只管子的 B 极，再推 C 极和 E 极。</p>
+  <table aria-label="共射放大电路三极管瞬时极性">
+   <thead><tr><th scope="col">基极 B</th><th scope="col">集电极 C</th><th scope="col">发射极 E</th></tr></thead>
+   <tbody>
+    <tr><td class="up">＋ 升高</td><td class="down">− 降低</td><td class="up">＋ 升高</td></tr>
+    <tr><td class="down">− 降低</td><td class="up">＋ 升高</td><td class="down">− 降低</td></tr>
+   </tbody>
+  </table>
+  <p class="polRule"><b>口诀　B、E 同相，B、C 反相。</b></p>
+  <p>看图时，先找带黑色箭头的 E 极。T₁ 的 C 极和 T₂ 的 B 极由导线直接相连，电位变化一定相同。</p>
+ </div>`;
+function polarityPanel(side){
+ const caption='图 ('+side+') 瞬时极性法';
+ return '<div class="polarity" data-side="'+side+'">'+(side==='b'?transistorPolarityGuide:opAmpPolarityGuide)+'<div class="polKey"><span>瞬时变化</span><strong>＋ 升高</strong><strong>− 降低</strong></div>'+
+  diagram(polarityImage(side,3),caption,480)+
+  '<div class="polCaption">' + (side==='b'?'彩色箭头表示信号传递方向，点图可放大。':'箭头沿信号传递方向画，点图可放大。') + '</div>'+
+  '<div class="polControls" role="group" aria-label="'+caption+'分步演示">'+['设输入','推输出','看反馈'].map((s,i)=>'<button type="button" data-phase="'+(i+1)+'" aria-pressed="'+(i===2)+'">'+(i+1)+' '+s+'</button>').join('')+'</div>'+
+  '<div class="polNotes" aria-live="polite">'+polarityText[side].map((s,i)=>'<p><b>'+['设输入','推输出','看反馈'][i]+'</b>　'+s+'</p>').join('')+'</div></div>'
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.polControls button');if(!btn)return;
+ const wrap=btn.closest('.polarity'),phase=Number(btn.dataset.phase);
+ wrap.querySelectorAll('.polControls button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ wrap.querySelector('img').src=polarityImage(wrap.dataset.side,phase);
+ wrap.nextElementSibling.hidden=phase<3;
+ wrap.closest('section').nextElementSibling.hidden=phase<3;
+ wrap.querySelectorAll('.polNotes p').forEach((p,i)=>p.hidden=i>=phase)
+});
+// Coordinates in the embedded originals. Each endpoint has a node, a badge and a wire path.
+const traceMap={
+ '32':[426,324,[0,0,426,324],[296,125,348,164,'M296 125H266'],[203,189,161,108,'M229 125H203V189H261']],
+ '46':[466,263,[0,0,466,263],[303,64,314,26,'M303 64V140H244'],[133,139,92,108,'M206 139H133V86H160']],
+ '47':[492,426,[0,0,492,426],[364,288,415,256,'M364 288H325'],[176,230,167,159,'M282 288H176V230H213']],
+ '49':[575,398,[0,0,575,398],[401,100,454,165,'M401 100V255H302'],[212,255,138,267,'M258 255H212V240']],
+ '7a':[1540,643,[0,0,702,643],[551,410,620,344,'M551 410V237H502'],[245,362,177,291,'M289 192H247V243 M247 315V362H287']],
+ '7b':[1540,643,[709,0,831,606],[1274,222,1367,305,'M1274 222H1217'],[1097,341,1035,158,'M1146 222H1097V341H1207']],
+ '8-1a':[954,499,[0,0,480,435],[341,289,402,232,'M389 289H302'],[225,289,160,306,'M262 289H225V254']],
+ '8-1b':[954,499,[492,0,462,435],[864,160,888,103,'M864 160V242H804'],[661,243,604,213,'M762 243H660V191H695']],
+ '8-2a':[1141,430,[0,0,540,358],[405,133,444,74,'M405 133V251H328'],[206,190,149,265,'M273 251H206V190H241']],
+ '8-2b':[1141,430,[566,0,575,358],[960,127,1006,74,'M960 127H897'],[712,203,650,151,'M853 127H712V203H750']]
+};
+const traceSources=new Map();
+function traceDraw(key,src,alt,width){
+ const [w,h,view,...ends]=traceMap[key],scale=view[2]/450;
+ function pin([x,y,a,b,d],i){
+  const color=i?'#be5216':'#156aa9';
+  return '<g fill="'+color+'"><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+3.7*scale+'" stroke-linejoin="round"/>'+
+   '<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="'+color+'" stroke-width="'+2*scale+'"/>'+
+   '<circle cx="'+x+'" cy="'+y+'" r="'+6.6*scale+'" stroke="white" stroke-width="'+1.6*scale+'"/>'+
+   '<circle cx="'+a+'" cy="'+b+'" r="'+16*scale+'"/><text fill="white" x="'+a+'" y="'+(b+7*scale)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+20*scale+'" font-weight="700">'+(i+1)+'</text></g>'
+ }
+ const make=overlay=>'data:image/svg+xml;base64,'+btoa('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+view[2]+'" height="'+view[3]+'" viewBox="'+view.join(' ')+'"><image width="'+w+'" height="'+h+'" xlink:href="'+src+'"/>'+overlay+'</svg>');
+ if(!traceSources.has(key))traceSources.set(key,[make(''),make(ends.map(pin).join(''))]);
+ return '<div class="traced" data-trace="'+key+'"><div class="traceFrame">'+diagram(traceSources.get(key)[1],alt,width)+'</div><div class="traceLegend"><strong>① 出发点</strong><strong>② 返回点</strong><button type="button" class="traceToggle">隐藏标注</button></div></div>'
+}
+function toggleTrace(btn){
+ const wrap=btn.closest('.traced'),on=wrap.classList.toggle('unmarked')?0:1;
+ wrap.querySelector('img').src=traceSources.get(wrap.dataset.trace)[on];
+ btn.textContent=on?'隐藏标注':'显示标注'
+}
+const commonEmitter=[
+ '找到 R<sub>f</sub>，往右走到 ①，也就是三极管的集电极 C。中频时把 C₂ 当成导线，① 就连着输出正端，输出负端接地。所以取的是<b>输出电压</b>。',
+ '从 R<sub>f</sub> 左端向下走到 ②，也就是基极 B。输入信号穿过 C₁ 也到这个点。两路电流在同一点汇合，判<b>并联</b>。',
+ '假设基极电位升高，管子通过的电流就增大，R<sub>c</sub> 上分掉的电压变多，集电极电位反而降低。① 降低，经 R<sub>f</sub> 把 ② 往下拉，抵消最初的上升，判<b>负反馈</b>。'
+];
+const emitterSample=[
+ '沿 R<sub>f</sub> 向右，① 在 T₂ 的发射极，接着 R<sub>e2</sub> 上端。真正的输出正端在上方 C<sub>b2</sub> 右边。① 测的是 R<sub>e2</sub> 上的压降，第二级电流越大，压降越大，所以用它取样<b>电流</b>。',
+ '沿 R<sub>f</sub> 向左再向上，② 是 T₁ 的基极。输入也经 C<sub>b1</sub> 到这里，同一点汇合，判<b>并联</b>。横线与 T₁ 发射极竖线交叉处没有黑点，两线不相连。',
+ '看这张图，T₁ 的集电极电位与基极反向变化，T₂ 的发射极电位与基极同向变化。<br>让 T₁ 基极升高一点 → T₁ 集电极降低 → 与它直连的 T₂ 基极降低 → T₂ 发射极跟着降低。于是 ① 通过 R<sub>f</sub> 拉低 ②，抵消原来的上升，判<b>负反馈</b>。'
+];
+const traceLessons={
+ '32':[...commonEmitter,'题干已给出负反馈。按 ① 电压、② 并联的顺序拼起来，选 <b>A · 电压并联</b>。'],
+ '46':[
+  '先找从运放尖端绕回去的 R₂。① 和输出正端直接相连，输出负端接地，所以 R₂ 和 R₁ 分到的是<b>输出电压</b>。',
+  '沿 R₂ 向左到 ②，再往上走，接的是运放的 − 端。输入信号经 R<sub>s</sub> 进入 ＋ 端。两路分开接，运放比较两端电压之差，判<b>串联</b>。',
+  '假设输出升高，分压点 ② 也升高。运放看的是“正端电压减负端电压”，负端升高会让这个差变小，阻止输出继续升高，判<b>负反馈</b>。',
+  '① 电压，② 串联，选 <b>D · 电压串联</b>。R₂ 虽然没写成 R<sub>f</sub>，仍然是这条回路里的反馈电阻。'],
+ '47':[...emitterSample,'把三个判断连起来，选 <b>A · 电流并联负反馈</b>。这里看的是 T₂ 的发射极，不能把上方的集电极当作 ①。'],
+ '48':[...emitterSample,'先写出<b>电流并联负反馈</b>，再按题目问的顺序读。<br>输入看 ②，<b>并联 → 输入电阻变小</b>。<br>输出看 ①，<b>电流 → 输出电阻变大</b>。所以选 <b>B</b>。'],
+ '49':[
+  '从 R<sub>f</sub> 右端出发，沿线往上走。① 到了 T₂ 集电极，经中频可视为导线的 C₂ 接输出正端，取<b>电压</b>。横线跨过 T₂ 发射极的地方没有黑点，要继续往右走。',
+  'R<sub>f</sub> 左端的 ② 接 T₁ 发射极 E，输入经 C₁ 接 T₁ 基极 B。两路分接两极，比较的是基极电压减发射极电压，判<b>串联</b>。',
+  'T₁ 基极升高 → T₁ 集电极降低 → T₂ 基极降低 → T₂ 集电极升高。① 升高会把 ② 也抬高，基极和发射极之间的电压增量就变小了，判<b>负反馈</b>。',
+  '电压串联对应<b>电压增益</b>，先找“输出电压 ÷ 输入电压”。深度负反馈下，② 的反馈电压近似等于输入电压。忽略 T₁ 发射极对分压的负载效应，沿 ① → R<sub>f</sub> → ② → R<sub>e1</sub> → 地看，② 取下边电阻的分压。<br>因此 $v_I≈v_o·R_{e1}/(R_f+R_{e1})$。把分压比倒过来，得 $A_{VF}=v_o/v_I≈1+R_f/R_{e1}$，选 <b>B</b>。'],
+ '7a':[
+  '先看下方 A₂ 的输出 ①。它沿右边的线向上接入 A₁ 的 ＋ 端，取的是<b>输出电压</b>。注意上方三角形尖端向左，A₁ 的输出在左边。',
+  'A₁ 左侧的输出经 R₂ 向下回到 ②，即 A₂ 的 ＋ 端。输入也经 R₁ 到 ②，同点汇合，属于<b>并联</b>。这条经过两个运放的回路才是外环。',
+  '假设 ① 升高 → A₁ 的 ＋ 端升高。A₁ 的输出接回自己的 − 端，构成电压跟随器，所以它的左侧输出也升高。经 R₂ 使 ② 升高，A₂ 输出就继续升高。外环是<b>正反馈</b>。别把 A₁ 自己的小环当成外环。',
+  '题干规定只对交流负反馈继续填组态和电阻。即使能看出两端接法，后四项也都选“不必判”。'],
+ '7b':[...commonEmitter,'先写<b>电压并联负反馈</b>。输入看 ②，并联使输入电阻减小。输出看 ①，电压反馈使输出电阻减小。'],
+ '8-1a':[
+  '只看跨过两级的 R₂。右端 ① 直接连着输出，取<b>电压</b>。这条回路没有电容隔断直流，也没有电容把返回点旁路到地，因而<b>交流、直流都有反馈</b>。',
+  '沿 R₂ 回到 ②，再向上看，这是场效应管 T₁ 的源极 S。输入从左边的栅极 G 进入。控制量是栅极电压减源极电压，分两端作差，判<b>串联</b>。',
+  '栅极升高 → T₁ 漏极降低 → T₂ 基极降低 → 输出 ① 升高。经 R₂ 抬高源极 ②，栅、源之间的电压增量被抵消了一部分，所以是<b>负反馈</b>。',
+  '交流为<b>电压串联负反馈</b>。输入看串联，输入电阻增大。输出看电压，输出电阻减小。'],
+ '8-1b':[
+  '① 是运放输出端。沿右边导线向下，经过 R₂ 回到 ②。图上标出的是<b>直流反馈路径</b>，先别急着套第 46 题。',
+  '② 向上接运放 − 端，向下通过 R₁ 和 C₁ 两条并联支路接地。<b>直流时把 C₁ 当断路</b>，R₂ 与 R₁ 仍能分压，② 能随 ① 改变。',
+  '直流时 ① 升高 → ② 升高 → 正端减负端的差变小，形成直流负反馈。<b>中频交流时把 C₁ 当导线</b>，② 直接接交流地，交流电压约为零。即使 R₂ 中有交流电流，− 端也收不到变化的反馈电压。',
+  '第一个问题选<b>仅直流</b>。第二个问题问的是交流极性，所以选<b>无交流</b>，后面四项均选“不必判”。'],
+ '8-2a':[
+  '从 R<sub>F</sub> 的右端沿线向上找 ①，和输出端直接相连。R<sub>F</sub> 与 R₂ 对输出电压分压，判<b>电压</b>取样。',
+  '从 R<sub>F</sub> 左端找到 ②，接运放 ＋ 端。输入经 R₁ 接 − 端。两路分接两个端子，比较电压差，判<b>串联</b>。',
+  '两路接在不同端，比较的是电压差。输入 ＋、反馈 −，使差值向负方向变化得更多，所以是<b>正反馈</b>。',
+  '本题要求三项都填。按作答栏的顺序写<b>正反馈、电压、串联</b>。串联看两路是否分开，正负看返回后是加强还是抵消。'],
+ '8-2b':[
+  'R<sub>F</sub> 右端 ① 接 T₂ 集电极。中频时把右侧电容当导线，① 就连着负载上端，判<b>电压</b>取样。',
+  '沿 R<sub>F</sub> 向左，跨过没有实心点的交叉处，再向下走到 ②。这里是 T₁ 基极，输入也经电容到这个点，判<b>并联</b>。',
+  '两路回到同一个基极。输入 ＋、反馈 ＋，同向加强，所以是<b>正反馈</b>。',
+  '依次选<b>正反馈、电压、并联</b>。对照第 7 题 (b)，两图都回到基极。那题只有一级反相，这题经过两级，反相两次就变成同向。']
+};
+function traceSteps(key){
+ const titles=['① 出发点 · 看输出','② 返回点 · 看输入','③ 判正负 · 看变化','④ 按题意作答'];
+ if(key==='8-1b')titles[2]='③ 分开看直流和交流';
+ const side=key.startsWith('8-2')?key.slice(-1):null;
+ if(side)titles[2]='③ 判正负 · 瞬时极性法';
+ return '<div class="traceSteps">'+traceLessons[key].map((body,i)=>'<section><h4>'+titles[i]+'</h4>'+(side&&i===2?polarityPanel(side):'')+'<p>'+body+'</p></section>').join('')+'</div>'
+}
+function markRain(root){
+ for(const row of root.querySelectorAll('.choice[data-rain]')){
+  const n=row.dataset.rain;
+  if(!traceLessons[n])continue;
+  const q=byRain(+n);
+  row.querySelector('.diagram').outerHTML=traceDraw(q.fig,course.rainPics[q.fig],'雨课堂第 '+n+' 题电路图',n==='49'?480:415);
+  row.querySelector('.reason>div').outerHTML=traceSteps(n);
+  row.querySelector('.reason summary').textContent='为什么这样选 · 沿 ① 和 ② 逐步判断'
+ }
+}
 const byId=id=>document.getElementById(id);
+byId('lookup').addEventListener('click',event=>{
+ const btn=event.target.closest('button');
+ if(!btn)return;
+ const batch=btn.hasAttribute('data-lookup');
+ const show=batch?btn.dataset.lookup==='show':btn.getAttribute('aria-pressed')!=='true';
+ const targets=batch?event.currentTarget.querySelectorAll('.gainMask'):[btn];
+ for(const cell of targets){
+  cell.setAttribute('aria-pressed',String(show));
+  if(show)cell.removeAttribute('aria-label');
+  else cell.setAttribute('aria-label','显示电阻变化')
+ }
+});
+byId('feedback-sop').addEventListener('click',e=>{
+ const control=e.target.closest('[data-sop]');
+ if(control)byId('feedback-sop').querySelectorAll('.sopExamples details').forEach(el=>el.open=control.dataset.sop==='show')
+});
+function addSopLinks(root){
+ for(const id of ['6','17']){
+  const reason=root.querySelector('#blank'+id+' .reason');
+  if(!reason||reason.querySelector('a[href="#feedback-sop"]'))continue;
+  const a=document.createElement('a');a.href='#feedback-sop';a.textContent='看图判断反馈 · 两步 SOP →';
+  reason.querySelector('summary').after(a)
+ }
+}
 const rainList=course.choices.filter(q=>q.original).sort((a,b)=>a.original-b.original);
 const byRain=n=>rainList.find(q=>q.original===n);
 byId('rainGrid').innerHTML=rainList.map(q=>{
@@ -577,24 +967,25 @@ byId('rainGrid').innerHTML=rainList.map(q=>{
  const caption=q.related?'跟练 ↗':q.num;
  return '<a data-origin="'+q.original+'" class="'+(q.related?'external':'inline')+'" href="'+dest+'" title="'+esc(q.topicName)+'" aria-label="雨课堂第 '+q.original+' 题，'+esc(q.topicName)+'，'+caption+'"><b>'+String(q.original).padStart(2,'0')+'</b><small>'+caption+'</small></a>'
 }).join('');
-// The six panels use the same answer steps as the matching application exercises.
+// Only fields requested by each paper count toward the score.
 const trialSpecs={
  '7':[
-  {keys:['正反馈','不必判','不必判','不必判','不必判'],steps:[0,1],summary:'外环是正反馈。按题意，组态及电阻变化只对交流负反馈作答。'},
-  {keys:['负反馈','电压','并联','减小','减小'],steps:[2,3],summary:'电压并联负反馈，输入、输出电阻都减小。'}
+  {keys:['正反馈','不必判','不必判','不必判','不必判']},
+  {keys:['负反馈','电压','并联','减小','减小']}
  ],
  '8-1':[
-  {keys:['交直流','负反馈','电压','串联','增大','减小'],steps:[0,1,2],summary:'交、直流都有反馈。交流为电压串联负反馈，输入电阻增大，输出电阻减小。'},
-  {keys:['仅直流','无交流','不必判','不必判','不必判','不必判'],steps:[3,4],summary:'只有直流反馈。中频交流时，负端电位被电容固定，后面几项不必判。'}
+  {keys:['交直流','负反馈','电压','串联','增大','减小']},
+  {keys:['仅直流','无交流','不必判','不必判','不必判','不必判']}
  ],
  '8-2':[
-  {keys:['正反馈','电压','串联'],steps:[0,1],summary:'正反馈，电压取样、串联比较。'},
-  {keys:['正反馈','电压','并联'],steps:[2,3],summary:'正反馈，电压取样、并联混合。'}
+  {keys:['正反馈','电压','串联']},
+  {keys:['正反馈','电压','并联']}
  ]
 };
 function trial(q,i){
- const spec=trialSpecs[q.num][i];
  const n=q.num,skip=n==='8-2'?[]:['不必判'];
+ const key=n+(i?'b':'a');
+ const fig=traceDraw(key,q.pics[0],q.tag+(i?' 右图':' 左图'),410);
  const fields=[
   ['交流极性','正反馈','负反馈',...(n==='8-1'?['无交流']:[])],
   ['输出取样','电压','电流',...skip],
@@ -603,7 +994,7 @@ function trial(q,i){
  if(n==='8-1')fields.unshift(['反馈通路','交直流','仅直流','仅交流']);
  if(n!=='8-2')fields.push(['输入电阻','增大','减小',...skip],['输出电阻','增大','减小',...skip]);
  const rows=fields.map(([label,...opts])=>'<div class="field" role="group" aria-label="'+label+'"><span>'+label+'</span>'+opts.map(opt=>'<button type="button" aria-pressed="false">'+opt+'</button>').join('')+'</div>').join('');
- return '<section class="trial" data-paper="'+q.num+'" data-side="'+i+'"><h3>'+(i?'右图 (b)':'左图 (a)')+'</h3>'+rows+'<button class="check go">核对本图与解析</button> <button class="again">重做</button><div class="answer" hidden><b class="trialScore" aria-live="polite"></b><p><b>'+esc(spec.summary)+'</b></p>'+spec.steps.map(k=>'<p>'+esc(q.steps[k])+'</p>').join('')+'</div></section>'
+ return '<section class="trial" data-paper="'+q.num+'" data-side="'+i+'"><h3>'+(i?'右图 (b)':'左图 (a)')+'</h3>'+fig+rows+'<button class="check go">核对本图与解析</button> <button class="again">重做</button><div class="answer" hidden><b class="trialScore" aria-live="polite"></b>'+traceSteps(key)+'</div></section>'
 }
 function checkFigure(el,show,clear=true){
  const key=trialSpecs[el.dataset.paper][el.dataset.side].keys;
@@ -623,7 +1014,7 @@ function checkFigure(el,show,clear=true){
  el.querySelector('.check').setAttribute('aria-expanded',String(show))
 }
 function paperCase(q){
- return '<section class="paperCase" id="feedback-case'+q.num+'"><div class="fillhead"><b>'+q.tag+'</b><a target="_blank" rel="noopener" href="'+q.paper+'">原卷第 '+q.page+' 页 ↗</a><a href="'+course.main+'#loop-app'+q.id+'">分步跟练 ↗</a></div><div class="prompt">'+esc(q.text)+'</div>'+diagram(q.pics[0],q.tag+'左右两幅电路',700)+(q.num==='8-2'?'<p class="notation">这道题要求同时写极性、取样和混合方式，两幅图都要填完三项。</p>':'<p class="notation">按原题要求，只有交流负反馈才继续判组态和电阻。其他情况，后四项选“不必判”。</p>')+'<div class="twotrials">'+trial(q,0)+trial(q,1)+'</div><details class="reason"><summary>做完再看 · 检查与易错点</summary><p>'+esc(q.test)+'</p><p>'+esc(q.trap)+'</p><p>'+esc(q.correction)+'</p></details></section>'
+ return '<section class="paperCase" id="feedback-case'+q.num+'"><div class="fillhead"><b>'+q.tag+'</b><a target="_blank" rel="noopener" href="'+q.paper+'">原卷第 '+q.page+' 页 ↗</a><a href="'+course.main+'#loop-app'+q.id+'">分步跟练 ↗</a></div><div class="prompt">'+esc(q.text)+'</div>'+(q.num==='8-2'?'<p class="notation">这道题要求同时写极性、取样和混合方式，两幅图都要填完三项。</p>':'<p class="notation">按原题要求，只有交流负反馈才继续判组态和电阻。其他情况，后四项选“不必判”。</p>')+'<div class="twotrials">'+trial(q,0)+trial(q,1)+'</div><details class="reason"><summary>做完再看 · 检查与易错点</summary><p>'+esc(q.test)+'</p><p>'+esc(q.trap)+'</p><p>'+esc(q.correction)+'</p></details></section>'
 }
 function renderFeedback(){
  const root=byId('fbPractice');
@@ -635,12 +1026,14 @@ function renderFeedback(){
   [6,17].map(n=>fillRow(course.fills[n-1],'feedback')).join('')+
   questions(course.fbRain.slice(0,3))+
   course.choices.filter(q=>!q.original&&q.topic==='loop').map(q=>singleChoice(q,'feedback')).join('')+
-  group('circuit','02','沿反馈线读电路','点图可放大。第 47、48 题共用一张图，第 49 题改了反馈线的两个端点。')+
+  group('circuit','02','沿反馈线读电路','先找蓝色 ① 出发点，再找橙色 ② 返回点。点图放大，点“隐藏标注”可自己找一遍。第 47、48 题共用一张图，第 49 题换了两个端点。')+
   questions(course.fbRain.slice(3))+
   group('paper','03','原卷综合判断','每道题的左右两幅图可以分别作答。选好后点“核对本图与解析”，也可以直接看解法。')+
   course.cases.map(paperCase).join('');
+ markRain(root);
  bindPractice(root);
  root.addEventListener('click',e=>{
+  const toggle=e.target.closest('.traceToggle');if(toggle)return toggleTrace(toggle);
   const el=e.target.closest('.trial');if(!el)return;
   const btn=e.target.closest('button');if(!btn)return;
   if(btn.matches('.field button')){
@@ -657,10 +1050,12 @@ function route(){
  byId('fill').hidden=special;byId('feedback').hidden=!special;
  if(special)renderFeedback();
  else if(!byId('blanks').children.length)blanks(byId('blanks'),course.fills,true);
+ if(!special)addSopLinks(byId('blanks'));
  byId(special?'tabFeedback':'tabFill').setAttribute('aria-current','page');
  byId(special?'tabFill':'tabFeedback').removeAttribute('aria-current');
  document.title=special?'反馈组态专项 · 模电自测':'模电 · 填空自测';
  if(hash==='index')byId('rainIndex').open=true;
+ if(hash==='feedback-lookup')byId('lookup').open=true;
  const anchor=byId(hash==='index'?'rainIndex':hash);
  if(anchor?.matches('.item[hidden]')){
   const input=byId('blanks').querySelector('.bar input');
